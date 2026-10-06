@@ -8,4 +8,4 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "race-registrations"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "7ab4c550-944f-44e5-9dab-2e8ad964f61d"
