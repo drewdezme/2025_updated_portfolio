@@ -35,6 +35,10 @@ Auto-deploys from `main` to Cloudflare Pages.
 - Build command: `npm run build`
 - Output dir: `dist`
 
+## Race registration (IAM-RC)
+
+Hidden routes: `/race/register`, `/race/admin`, `/race/qr`. Requires Cloudflare D1 + `MODERATOR_SECRET`. See [RACE_SETUP.md](RACE_SETUP.md).
+
 ## Contact
 
 - **Site:** [drewdez.me](https://drewdez.me)

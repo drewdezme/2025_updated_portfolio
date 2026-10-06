@@ -1,0 +1,11 @@
+# Cloudflare Pages + D1 for race registration API
+# See RACE_SETUP.md for setup steps.
+
+name = "drewdez-portfolio"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "race-registrations"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

@@ -7,11 +7,16 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:local": "wrangler d1 execute race-registrations --local --file=./migrations/0001_init.sql",
+    "db:local:upgrade": "wrangler d1 execute race-registrations --local --file=./migrations/0002_entry_event_name.sql && wrangler d1 execute race-registrations --local --file=./migrations/0003_iamrc_classes.sql",
+    "db:local:classes": "wrangler d1 execute race-registrations --local --file=./migrations/0004_sync_classes_json.sql",
+    "dev:race": "npm run build && wrangler pages dev dist"
   },
   "dependencies": {
     "framer-motion": "^10.16.4",
     "lucide-react": "^0.284.0",
+    "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.46.1",
@@ -32,6 +37,7 @@
     "tailwindcss": "^3.3.3",
     "terser": "^5.44.0",
     "typescript": "^5.0.2",
-    "vite": "^7.1.5"
+    "vite": "^7.1.5",
+    "wrangler": "^4.0.0"
   }
 }

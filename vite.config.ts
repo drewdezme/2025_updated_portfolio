@@ -18,5 +18,6 @@ export default defineConfig({
       }
     }
   },
-  base: './'
+  // Root-relative assets so deep routes (/race/register) load JS on Wrangler and Cloudflare Pages.
+  base: '/',
 })
