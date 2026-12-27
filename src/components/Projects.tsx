@@ -1,184 +1,79 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { ExternalLink, Github, TrendingUp, ArrowRight } from 'lucide-react'
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
-import BackgroundPattern from './BackgroundPattern'
+import { useRef, useState, type TouchEvent } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { art } from '@/components/projectArt'
+import { projectSets, type AnswerId, type Project } from '@/data/site'
 
-interface Project {
-  id: string
-  title: string
-  description: string
-  impact?: string
-  technologies: string[]
-  liveUrl?: string
-  githubUrl?: string
-  imageUrl?: string
-  featured: boolean
-  completedDate?: string
-}
+const total = projectSets.reduce((n, s) => n + s.projects.length, 0)
 
-const Projects: React.FC = () => {
-  const { elementRef, isVisible } = useIntersectionObserver({ threshold: 0.1 })
-
-  // Featured projects - 3 main projects in vertical stack layout
-  const projects: Project[] = [
-    {
-      id: '1',
-      title: 'Cyber Security Integration',
-      description: 'Engineered automated integration and deployment pipeline for a cyber security tool in a clustered Splunk environment. Replaced manual processes with Python-based automation, REST API integrations, and infrastructure orchestration.',
-      impact: 'Reduced operational costs by $35K/month through automation and eliminated manual workflow dependencies',
-      technologies: ['Python', 'Splunk', 'Automation', 'Infrastructure', 'REST APIs'],
-      imageUrl: '/project_1.jpg',
-      featured: true
-    },
-    {
-      id: '2',
-      title: 'Data Quality Toolkit',
-      description: 'Architected and developed a full-stack data quality validation system. Built modular Python backend API with React/TypeScript frontend, enabling column-level and dataset-level validation workflows through a web interface.',
-      impact: 'Delivered reusable validation framework reducing data quality review time and improving dataset reliability',
-      technologies: ['Python', 'React', 'Vite', 'REST APIs', 'TypeScript'],
-      imageUrl: '/project_2.jpg',
-      featured: true
-    },
-    {
-      id: '3',
-      title: 'Playwright – System Validation Testing',
-      description: 'Designed and implemented comprehensive Playwright test automation framework covering UI, API, and end-to-end workflows. Validated authentication flows, backend services, and frontend state management across multiple integration points.',
-      impact: 'Established automated test coverage ensuring system reliability and reducing regression risk',
-      technologies: ['Playwright', 'Python', 'Test Automation', 'CI/CD', 'API Testing'],
-      imageUrl: '/project_3.jpg',
-      featured: true
-    }
-  ]
-
-  const ProjectCard: React.FC<{ project: Project; index: number; isVisible: boolean }> = ({ project, index, isVisible }) => {
-    const delay = 600 + (index * 300) // 600ms, 900ms, 1200ms
-    return (
-    <div 
-      className={`bg-gray-900/20 backdrop-blur-sm rounded-lg border border-gray-800/50 hover:bg-gray-800/30 hover:border-gray-600/70 overflow-hidden ${
-        isVisible ? 'animate-fade-in-sequential' : 'opacity-0 translate-y-8'
-      }`}
-      style={isVisible ? { animationDelay: `${delay}ms` } : {}}
-    >
-        {/* Project Image */}
-        {project.imageUrl && (
-          <div className="w-full h-48 bg-gray-800/30 overflow-hidden">
-            <img 
-              src={project.imageUrl} 
-              alt={project.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
-        
-        <div className="p-6">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex-1">
-            <h3 className="text-2xl font-bold text-white mb-2">
-              {project.title}
-            </h3>
-          </div>
-
-          {/* Action Links */}
-          <div className="flex space-x-2 ml-4">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors duration-500"
-                aria-label="View on GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors duration-500"
-                aria-label="View live site"
-              >
-                <ExternalLink className="w-5 h-5" />
-              </a>
-            )}
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="text-gray-300 mb-4 leading-relaxed text-base">
-          {project.description}
-        </p>
-
-        {/* Impact */}
-        {project.impact && (
-          <div className="mb-4 p-3 bg-gray-800/30 rounded-lg border border-gray-700/30">
-            <div className="flex items-start gap-2">
-              <TrendingUp className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
-              <p className="text-sm text-gray-200 leading-relaxed">
-                <span className="font-medium text-white">Impact: </span>
-                {project.impact}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Technologies */}
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech, techIndex) => (
-            <span
-              key={techIndex}
-              className="px-3 py-1 bg-gray-800/50 text-gray-300 rounded-full text-sm border border-gray-700/50"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-        </div>
-    </div>
-    )
-  }
-
+function Card({ p, onAsk }: { p: Project; onAsk: (id: AnswerId) => void }) {
+  const link = p.link
   return (
-    <section id="projects" ref={elementRef as React.RefObject<HTMLElement>} className="py-20 hero-gradient relative overflow-hidden">
-      <BackgroundPattern />
-      <div className="container-max section-padding relative z-10">
-        {/* Section Header */}
-        <div className={`text-center mb-16 transition-all duration-1000 ease-out ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
-          <h2 className="text-4xl font-bold text-white mb-4">Featured Projects</h2>
-          <p className={`text-gray-400 text-lg max-w-2xl mx-auto transition-all duration-1000 ease-out ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`} style={{ transitionDelay: '300ms' }}>
-          Backend automation, system integration, and production-focused engineering with a focus on reliability
-          </p>
-        </div>
-
-        {/* Projects Grid - Vertical stack on all screen sizes */}
-        <div className="grid grid-cols-1 gap-8 max-w-4xl mx-auto">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} isVisible={isVisible} />
-          ))}
-        </div>
-
-        {/* View All Projects Button */}
-        <div className={`flex justify-center mt-16 transition-all duration-1000 ease-out ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`} style={{ transitionDelay: '1500ms' }}>
-          <Link
-            to="/projects"
-            className="inline-flex items-center px-8 py-4 text-lg font-semibold bg-gradient-to-r from-gray-700 to-gray-800 text-white rounded-lg hover:from-gray-600 hover:to-gray-700 border-2 border-gray-500/70 hover:border-gray-400 transition-all duration-500 ease-in-out hover:shadow-lg hover:shadow-gray-500/30 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 focus:ring-offset-black-950"
-          >
-            View All Projects
-            <ArrowRight className="w-5 h-5 ml-3" />
-          </Link>
-        </div>
-      </div>
-    </section>
+    <article className="panel glow fade flex flex-col items-start gap-2.5 p-6">
+      <svg aria-hidden viewBox="0 0 190 64" className="mb-2.5 hidden h-16 w-[190px] sm:block">{art[p.art]}</svg>
+      <h3 className="m-0 text-[21px] font-bold leading-tight">{p.title}</h3>
+      {p.when && <div className="text-[16px] text-muted">{p.when}</div>}
+      <p className="m-0 text-[17px] leading-[1.55]">{p.text}</p>
+      <div className="mt-auto pt-1 text-[15px] leading-[1.45] text-muted">{p.tech}</div>
+      {link?.href && <a href={link.href} className="link relative z-10">{link.label}</a>}
+      {link?.ask && <a href="#top" onClick={() => onAsk(link.ask!)} className="link relative z-10">{link.label}</a>}
+    </article>
   )
 }
 
-export default Projects
+export default function Projects({ onAsk }: { onAsk: (id: AnswerId) => void }) {
+  const [set, setSet] = useState(0)
+  const [all, setAll] = useState(false)
+  const start = useRef<{ x: number; y: number } | null>(null)
+  const move = (by: number) => setSet((n) => (n + by + projectSets.length) % projectSets.length)
+  const swipeStart = (e: TouchEvent) => { start.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }
+  const swipeEnd = (e: TouchEvent) => {
+    if (!start.current || all) return
+    const dx = e.changedTouches[0].clientX - start.current.x, dy = e.changedTouches[0].clientY - start.current.y
+    start.current = null
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) move(dx < 0 ? 1 : -1)
+  }
+  const first = projectSets.slice(0, set).reduce((n, s) => n + s.projects.length, 0) + 1
+  const shown = all ? projectSets : [projectSets[set]]
+  return (
+    <section id="work" className="relative flex flex-col gap-7 pb-[clamp(60px,8vw,104px)]">
+      <h2 className="heading reveal">Things I've made</h2>
+      <p className="m-0 -mt-3.5">Oldest first, ending with PitRoster, the newest.</p>
+      <div className="-mb-2 flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+        <div className="flex items-center gap-2">
+          {!all && <>
+            <Button variant="outline" size="icon" aria-label="Previous three projects" onClick={() => move(-1)}><ChevronLeft aria-hidden size={22} /></Button>
+            <Button variant="outline" size="icon" aria-label="Next three projects" onClick={() => move(1)}><ChevronRight aria-hidden size={22} /></Button>
+          </>}
+          <div aria-live="polite" className={all ? 'leading-[1.35]' : 'ml-2 leading-[1.35]'}>
+            <div className="font-bold">{all ? 'All earlier projects' : projectSets[set].name}</div>
+            <div className="text-[16px] text-muted">{all ? `${total} projects` : `${first} to ${first + projectSets[set].projects.length - 1} of ${total}`}</div>
+          </div>
+        </div>
+        <Button variant="outline" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? 'Show three at a time' : `Show all ${total}`}</Button>
+      </div>
+      <div onTouchStart={swipeStart} onTouchEnd={swipeEnd} className="grid touch-pan-y gap-6 sm:min-h-[420px] md:grid-cols-3">
+        {shown.flatMap((s) => s.projects).map((p) => <Card key={p.title} p={p} onAsk={onAsk} />)}
+      </div>
+      <article id="pitroster" className="panel glow reveal flex flex-wrap">
+        <div className="flex min-w-0 flex-[1_1_380px] flex-col items-start justify-center gap-3 p-[clamp(22px,3.4vw,40px)] max-[480px]:basis-full">
+          <h3 className="m-0 text-[34px] font-bold leading-[1.15]">PitRoster</h3>
+          <div className="text-[16px] text-muted">2026, the newest</div>
+          <p className="m-0 max-w-[480px]">Race day for RC car clubs, without the clipboard. Organizers publish a race, racers enter from their phones, and the entry list exports to the timing software.</p>
+          <p className="m-0 max-w-[480px] text-muted">I lead the product, design and architecture. AI agents build it: one writes the code, one reviews it, and one tries to prove it wrong. Tests have to pass, and I sign off on anything risky.</p>
+          <div className="text-[16px] text-muted">React, TypeScript, SQL, Cloudflare, Stripe</div>
+          <a href="https://pitroster.com" className="link relative z-10">Visit pitroster.com</a>
+        </div>
+        <div aria-hidden className="flex min-h-[340px] min-w-0 flex-[1_1_340px] items-end justify-center rounded-b-[13px] bg-[#050505] px-5 pt-9 max-[480px]:basis-full md:rounded-l-none md:rounded-r-[13px]">
+          <div className="flex w-[290px] flex-col gap-4 rounded-t-[22px] border border-b-0 border-[#33382E] bg-[#171A15] px-[22px] pb-[30px] pt-7 text-[17px] leading-[1.35] text-[#F2F5EE]">
+            <div className="text-[34px] font-bold leading-[1.1]">You're in</div>
+            <div className="h-[3px] bg-[#B6F03C]" />
+            <div className="text-[#B9C1B0]">Sample club race</div>
+            {['13.5 Stock', 'Open'].map((c) => <div key={c} className="flex justify-between"><span>{c}</span><span className="font-bold text-[#B6F03C]">Paid</span></div>)}
+            <div className="rounded-lg bg-[#B6F03C] p-[11px] text-center font-bold text-[#0B0D0A]">I'm here</div>
+          </div>
+        </div>
+      </article>
+    </section>
+  )
+}

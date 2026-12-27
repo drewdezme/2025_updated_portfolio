@@ -1,46 +1,30 @@
-# drewdez.me — Personal Portfolio
+# drewdez.me
 
-My personal site and software engineering portfolio. Built and deployed solo.
+My portfolio. React 18, TypeScript, Vite, Tailwind CSS and shadcn/ui components, hosted on Cloudflare Pages.
 
-**Live site:** [drewdez.me](https://drewdez.me)
-
-## Stack
-
-- **Frontend:** React 18, TypeScript, Tailwind CSS
-- **Build:** Vite
-- **Motion:** Framer Motion
-- **Forms:** React Hook Form
-- **Hosting:** Cloudflare Pages (custom domain, SSL via Cloudflare)
-
-## What's in it
-
-- Responsive single-page layout with dark theme and motion-driven section reveals
-- Hero, Experience, Skills, Projects, and Contact sections, all hand-built (no template)
-- Working contact form with client-side validation
-- Direct PDF resume download
-- Lighthouse-tuned: code-split, lazy-loaded media, semantic HTML for SEO
-
-## Run locally
+## Run it
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
-npm run build        # outputs to dist/
+npm run dev
 ```
 
-## Deployment
+## Check it
 
-Auto-deploys from `main` to Cloudflare Pages.
+```bash
+npm test         # unit tests
+npm run lint
+npm run build    # type check and build
+```
 
-- Build command: `npm run build`
-- Output dir: `dist`
+## Where things are
 
-## Race registration (IAM-RC)
+- `src/data/site.ts`: every fact on the homepage, and the answers in the Ask box
+- `src/data/blogPosts.ts`: blog posts
+- `src/components`, `src/pages`: the pages
+- `src/components/ui`: shadcn/ui components
+- `src/game`: nothing to see here
+- `public/_redirects`: old race links go to pitroster.com
+- `public/_headers`: security headers
 
-Hidden routes: `/race/register`, `/race/admin`, `/race/qr`. Requires Cloudflare D1 + `MODERATOR_SECRET`. See [RACE_SETUP.md](RACE_SETUP.md).
-
-## Contact
-
-- **Site:** [drewdez.me](https://drewdez.me)
-- **GitHub:** [@drewdezco](https://github.com/drewdezco)
-- **LinkedIn:** [Andrew Hernandez](https://www.linkedin.com/in/drewdezco/)
+Pushing to `main` updates the live site. Any other branch gets its own Cloudflare preview link.

@@ -13,7 +13,7 @@ export const blogPosts: BlogPost[] = [
     id: '1',
     title: 'AI in Test Automation: Hype vs Reality',
     excerpt: 'AI promises to revolutionize testing, but what actually works today? Here\'s what I\'ve learned from real implementations.',
-    date: '2026-01-3',
+    date: '2026-01-03',
     readTime: '4 min read',
     category: 'Automation',
     content: `
