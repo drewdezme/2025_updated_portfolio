@@ -29,7 +29,7 @@ export const projectSets: { name: string; projects: Project[] }[] = [
   {
     name: 'Data, AI and testing',
     projects: [
-      { art: 'sync', title: 'SharePoint and Splunk pipeline', when: 'SAIC, 2023 to 2026', text: 'Moves data both ways, so 20–30 teams could load and export their own without waiting on a new connection.', tech: 'Python, Microsoft Graph, Splunk' },
+      { art: 'sync', title: 'SharePoint and Splunk pipeline', when: 'SAIC, 2023 to 2026', text: 'Moves data both ways, so 20 to 30 teams could load and export their own without waiting on a new connection.', tech: 'Python, Microsoft Graph, Splunk' },
       { art: 'report', title: 'AI data analysis', when: 'SAIC, 2023 to 2026', text: 'Turns raw tables into finished cyber security reports with GPT-4o. Covered 15 recurring reports and cut the effort by up to 55%.', tech: 'Python, Pandas, Databricks, GPT-4o' },
       { art: 'ui', title: 'System validation testing', text: 'Playwright tests that check the interface, the APIs and the full path a user takes through both.', tech: 'Playwright, Python, CI/CD' },
     ],
@@ -47,15 +47,15 @@ export const projectSets: { name: string; projects: Project[] }[] = [
 export const jobs = [
   { when: 'Nov 2026 to now', title: 'Platform engineer, Feith Systems', text: 'Developing and implementing enterprise software solutions based on customer needs.' },
   { when: 'Mar to Jul 2026', title: 'Software engineer, SDET, Charter', text: 'Built a test suite that checks 100+ microservices, and an AI agent that cut manual test writing by roughly 90%.' },
-  { when: '2023 to 2026', title: 'Software engineer, SAIC', text: 'Started as an intern. Built data pipelines that 20–30 teams run themselves, and automated reporting that cut effort by up to 55%.' },
+  { when: '2023 to 2026', title: 'Software engineer, SAIC', text: 'Started as an intern. Built data pipelines that 20 to 30 teams run themselves, and automated reporting that cut effort by up to 55%.' },
   { when: 'Feb to Apr 2023', title: 'Software engineer intern, U.S. Department of State', text: 'Wrote Python tools that collected and classified public embassy data, improving accuracy downstream by 20%.' },
 ]
 
 export type AnswerId = 'data' | 'ai' | 'best' | 'now' | 'api' | 'duck' | 'miss'
 
 export const answers: Record<AnswerId, { text: string; source?: { label: string; href: string } }> = {
-  data: { text: 'Yes. At SAIC, Drew built a pipeline that 20–30 teams use to move their own data, and automated 15 recurring reports with Python, Databricks and GPT-4o.', source: { label: 'From his work at SAIC', href: '#experience' } },
-  ai: { text: 'On PitRoster, he runs AI agents that check each other: one builds, one reviews and one tries to prove it wrong. At Charter, he built an agent that cut manual test writing by roughly 90%. At SAIC, his LLM reports saved 10–20 hours each.', source: { label: 'See PitRoster', href: '#pitroster' } },
+  data: { text: 'Yes. At SAIC, Drew built a pipeline that 20 to 30 teams use to move their own data, and automated 15 recurring reports with Python, Databricks and GPT-4o.', source: { label: 'From his work at SAIC', href: '#experience' } },
+  ai: { text: 'On PitRoster, he runs AI agents that check each other: one builds, one reviews and one tries to prove it wrong. At Charter, he built an agent that cut manual test writing by roughly 90%. At SAIC, his LLM reports saved 10 to 20 hours each.', source: { label: 'See PitRoster', href: '#pitroster' } },
   best: { text: 'Replacing slow manual work with software people actually use. One SAIC pipeline took over from Excel and Outlook and cut turnaround by more than 75%.', source: { label: 'From his work at SAIC', href: '#experience' } },
   now: { text: 'Drew is a platform engineer at Feith Systems, building solutions with customers. He keeps the details of that work private. On his own time, he leads PitRoster.', source: { label: 'See PitRoster', href: '#pitroster' } },
   api: { text: 'You point it at an OpenAPI spec and pick an environment. It generates the contract and uptime tests, runs them, and sorts each failure by cause.', source: { label: 'See the project', href: '#work' } },
