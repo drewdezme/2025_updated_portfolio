@@ -1,117 +1,68 @@
+@import '@fontsource-variable/lexend';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-  
-  body {
-    @apply bg-black-950 text-gray-100 font-sans;
-    line-height: 1.6;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-black-900;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-gray-700 rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-600;
-  }
+:root {
+  --bg: #f7f7f7; --card: #fff; --ink: #121212; --muted: #575757; --edge: #e3e3e0; --line: #d9d9d9; --field: #7c7c7c; --accent: #b98200;
+  --page: linear-gradient(#e9edf0, #fafaf9 520px, #f5f5f3 1100px, #efefed);
+  --panel: #fff;
+  --lift: 0 1px 2px rgba(18, 18, 18, .07), 0 18px 40px -18px rgba(18, 18, 18, .22);
+  color-scheme: light;
 }
+.dark {
+  --bg: #000; --card: #0f0f0f; --ink: #f2f2f2; --muted: #a3a3a3; --edge: #2a2b2e; --line: #262626; --field: #6e6e6e; --accent: #f2c14e;
+  --page: radial-gradient(1000px 640px at 80% -120px, rgba(190, 205, 222, .2), transparent 72%), linear-gradient(#0a0b0d, #050506 700px, #000 1200px);
+  --panel: linear-gradient(#17181a, #0d0d0e);
+  --lift: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 48px -16px rgba(0, 0, 0, .9);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { @apply m-0 bg-bg font-sans text-[18px] leading-[1.6] text-ink antialiased; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+section[id], article[id] { scroll-margin-top: 24px; }
 
 @layer components {
-  .section-padding {
-    @apply px-6 sm:px-8 lg:px-12 xl:px-20;
-  }
-  
-  .container-max {
-    @apply max-w-6xl mx-auto;
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-gray-100 via-gray-300 to-gray-100 bg-clip-text text-transparent;
-  }
-
-  .card-hover {
-    @apply transition-all duration-300 ease-in-out hover:transform hover:scale-105 hover:shadow-xl;
-  }
-
-  .btn-primary {
-    @apply inline-flex items-center px-6 py-3 bg-gradient-to-r from-gray-700 to-gray-800 text-white font-medium rounded-lg hover:from-gray-600 hover:to-gray-700 border border-gray-600/50 hover:border-gray-500/70 transition-colors duration-500 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-black-950;
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center px-6 py-3 border border-gray-600/50 text-gray-300 font-medium rounded-lg hover:border-gray-500/70 hover:text-white transition-colors duration-500 ease-in-out hover:bg-gray-800/30 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-black-950;
-  }
+  .page { background: var(--page); }
+  .panel { background: var(--panel); @apply rounded-[14px] border border-edge shadow-lift; }
+  .wrap { @apply mx-auto w-full max-w-[1120px] px-[clamp(20px,4vw,40px)]; }
+  .heading { @apply m-0 text-[clamp(30px,3.4vw,40px)] font-bold leading-[1.1] tracking-[-0.008em]; }
+  .link { @apply py-2 font-bold underline decoration-accent decoration-[3px] underline-offset-[6px]; }
+  .prose-post h2 { @apply mb-3 mt-9 text-[24px] font-bold leading-tight; }
+  .prose-post h3 { @apply mb-2 mt-7 text-[20px] font-bold leading-tight; }
+  .prose-post p { @apply my-4; }
+  .prose-post ul { @apply my-4 list-disc pl-6; }
+  .prose-post ol { @apply my-4 list-decimal pl-6; }
+  .prose-post li { @apply my-1.5; }
+  .prose-post pre { @apply my-5 overflow-x-auto rounded-lg border border-line bg-bg p-4 text-[15px]; }
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Highlights: nothing moves, the outline and tint do the work */
+.glow { position: relative; }
+.glow::after { content: ''; position: absolute; inset: -1px; border: 1.5px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 6%, transparent); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.btn { transition: box-shadow .18s ease; }
+.btn:active { box-shadow: 0 0 0 2px var(--accent); }
+.nav-link { background: linear-gradient(currentColor, currentColor) 0 82% / 0 2px no-repeat; transition: background-size .25s ease; }
+@media (hover: hover) {
+  .glow:hover::after { opacity: 1; }
+  .btn:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .nav-link:hover { background-size: 100% 2px; }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out forwards;
+/* Quiet motion */
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes sway { from { transform: skewX(-2.2deg) } to { transform: skewX(2.6deg) } }
+@keyframes drift { from { transform: none } to { transform: translateY(46px) } }
+@keyframes settle { from { transform: translateY(44px) } to { transform: none } }
+.fade { animation: fade .5s ease both; }
+.sway { transform-origin: 50% 100%; animation: sway 6.5s ease-in-out infinite alternate; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: fade linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  .far { animation: drift linear both; animation-timeline: scroll(); animation-range: 0 700px; }
+  .near { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
 }
-
-/* Sequential fade-in animation matching Hero pattern */
-@keyframes fadeInUpSequential {
-  from {
-    opacity: 0;
-    transform: translateY(2rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-sequential {
-  animation: fadeInUpSequential 1s ease-out forwards;
-  opacity: 0;
-  transform: translateY(2rem);
-}
-
-/* Gradient background for hero section */
-.hero-gradient {
-  background: linear-gradient(135deg, 
-    rgba(107, 114, 128, 0.05) 0%, 
-    rgba(55, 65, 81, 0.1) 50%, 
-    rgba(107, 114, 128, 0.05) 100%);
-}
-
-/* Infinite drifting animation for background pattern */
-@keyframes drift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 160px 80px;
-  }
-}
-
-.animate-drift {
-  animation: drift 6s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
 }

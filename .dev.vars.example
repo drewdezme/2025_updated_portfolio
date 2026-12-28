@@ -1,4 +1,0 @@
-# Copy to .dev.vars for local Wrangler (Pages Functions + D1).
-# Used by: npm run dev:race
-
-MODERATOR_SECRET=local-test-organizer-code
