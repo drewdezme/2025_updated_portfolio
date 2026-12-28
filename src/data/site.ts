@@ -45,7 +45,7 @@ export const projectSets: { name: string; projects: Project[] }[] = [
 ]
 
 export const jobs = [
-  { when: 'Nov 2026 to now', title: 'Platform engineer, Feith Systems', text: 'Developing on enterprise platforms in Python, Java and SQL, and working with customers on solutions that fit their needs.' },
+  { when: 'Nov 2026 to now', title: 'Platform engineer, Feith Systems', text: 'Developing and implementing enterprise software solutions based on customer needs.' },
   { when: 'Mar to Jul 2026', title: 'Software engineer, SDET, Charter', text: 'Built a test suite that checks 100+ microservices, and an AI agent that cut manual test writing by roughly 90%.' },
   { when: '2023 to 2026', title: 'Software engineer, SAIC', text: 'Started as an intern. Built data pipelines that 20–30 teams run themselves, and automated reporting that cut effort by up to 55%.' },
   { when: 'Feb to Apr 2023', title: 'Software engineer intern, U.S. Department of State', text: 'Wrote Python tools that collected and classified public embassy data, improving accuracy downstream by 20%.' },
